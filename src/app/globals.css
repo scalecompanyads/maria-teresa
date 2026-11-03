@@ -1788,3 +1788,153 @@ html.menu-open .wa-float {
   flex-wrap: wrap;
   gap: 16px;
 }
+
+/* ---------------------------------------------------------------- avaliações (Google) */
+
+.reviews {
+  background: var(--paper-2);
+}
+
+.reviews__head {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: flex-end;
+  justify-content: space-between;
+  gap: 32px 64px;
+  margin-bottom: clamp(48px, 6vw, 80px);
+}
+
+.reviews__score {
+  display: flex;
+  align-items: center;
+  gap: 18px;
+}
+
+.reviews__rating {
+  font-family: var(--font-serif);
+  font-style: italic;
+  font-size: clamp(3.5rem, 2.6rem + 3vw, 5.5rem);
+  line-height: 0.9;
+  color: var(--wine);
+}
+
+.reviews__meta {
+  display: grid;
+  gap: 6px;
+  font-size: 0.875rem;
+  color: var(--muted);
+}
+
+.stars {
+  display: inline-flex;
+  gap: 3px;
+}
+
+.stars svg {
+  fill: var(--mist);
+}
+
+.stars svg.is-on {
+  fill: var(--gold);
+}
+
+.reviews__list {
+  columns: 3;
+  column-gap: clamp(24px, 3vw, 40px);
+}
+
+.review {
+  display: grid;
+  gap: 20px;
+  break-inside: avoid;
+  margin-bottom: clamp(24px, 3vw, 40px);
+  padding: clamp(28px, 3vw, 40px);
+  background: var(--white);
+}
+
+.review__text {
+  margin: 0;
+  display: grid;
+  gap: 0.6em;
+  font-size: 1.0625rem;
+  line-height: 1.65;
+  color: var(--ink);
+}
+
+.review__author {
+  display: flex;
+  align-items: center;
+  gap: 14px;
+  padding-top: 20px;
+  border-top: 1px solid var(--mist);
+  font-size: 0.9375rem;
+}
+
+.review__author strong {
+  display: block;
+  font-weight: 600;
+  color: var(--ink);
+}
+
+.review__avatar {
+  flex: none;
+  display: grid;
+  place-items: center;
+  width: 40px;
+  height: 40px;
+  border-radius: 50%;
+  background: var(--wine);
+  color: var(--gold-light);
+  font-family: var(--font-serif);
+  font-style: italic;
+  font-size: 1.125rem;
+}
+
+.review__source {
+  display: block;
+  font-size: 0.8125rem;
+  color: var(--muted);
+}
+
+.reviews__cta {
+  display: flex;
+  justify-content: center;
+  margin-top: clamp(16px, 2vw, 24px);
+  color: var(--wine);
+}
+
+@media (max-width: 959px) {
+  .reviews__list {
+    columns: 2;
+  }
+}
+
+/* Celular: avaliações em carrossel horizontal com encaixe */
+@media (max-width: 639px) {
+  .reviews__list {
+    columns: auto;
+    display: flex;
+    gap: 16px;
+    margin-inline: calc(var(--gutter) * -1);
+    padding-inline: var(--gutter);
+    overflow-x: auto;
+    scroll-snap-type: x mandatory;
+    scroll-padding-inline: var(--gutter);
+    scrollbar-width: none;
+  }
+
+  .reviews__list::-webkit-scrollbar {
+    display: none;
+  }
+
+  .review {
+    flex: 0 0 86%;
+    margin-bottom: 0;
+    scroll-snap-align: start;
+    align-content: start;
+  }
+
+  .reviews__cta {
+    margin-top: 32px;
+  }
+}
