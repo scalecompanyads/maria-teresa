@@ -6,43 +6,55 @@ import { Header } from "@/components/Header";
 import { Footer } from "@/components/Footer";
 import { WhatsAppFloat } from "@/components/WhatsAppFloat";
 import { RevealObserver } from "@/components/RevealObserver";
-import { brand, contact, seo } from "@/content/site";
+import { JsonLd } from "@/components/JsonLd";
+import { brand, seo } from "@/content/site";
+import { pageMetadata } from "@/content/seo";
+import { siteGraph } from "@/content/schema";
+
+const home = pageMetadata("home");
 
 export const metadata: Metadata = {
+  ...home,
   metadataBase: new URL(siteUrl),
   title: { default: seo.title, template: `%s | ${brand.name}` },
-  description: seo.description,
-  alternates: { canonical: "/" },
-  openGraph: {
-    type: "website",
-    locale: "pt_BR",
-    siteName: brand.name,
-    title: seo.title,
-    description: seo.description,
+  applicationName: brand.name,
+  authors: [{ name: brand.name, url: "/sobre-mim" }],
+  creator: brand.name,
+  publisher: brand.name,
+  category: "legal",
+  keywords: [
+    "advogada de família em Caçapava",
+    "advogada Caçapava",
+    "Direito de Família",
+    "Direito das Sucessões",
+    "guarda",
+    "pensão alimentícia",
+    "divórcio",
+    "inventário",
+    "herança",
+    "Maria Teresa Costa Veit",
+  ],
+  robots: {
+    index: true,
+    follow: true,
+    googleBot: {
+      index: true,
+      follow: true,
+      "max-image-preview": "large",
+      "max-snippet": -1,
+      "max-video-preview": -1,
+    },
   },
+  // Cole o código do Google Search Console na variável NEXT_PUBLIC_GOOGLE_SITE_VERIFICATION
+  verification: process.env.NEXT_PUBLIC_GOOGLE_SITE_VERIFICATION
+    ? { google: process.env.NEXT_PUBLIC_GOOGLE_SITE_VERIFICATION }
+    : undefined,
+  formatDetection: { email: false, address: false, telephone: true },
 };
 
 export const viewport: Viewport = {
   themeColor: "#660B36",
-};
-
-const jsonLd = {
-  "@context": "https://schema.org",
-  "@type": "Attorney",
-  name: brand.name,
-  description: seo.description,
-  url: siteUrl,
-  telephone: "+55 12 99769-2224",
-  email: contact.email,
-  address: {
-    "@type": "PostalAddress",
-    streetAddress: "Avenida Coronel Alcântara, 32, Centro",
-    addressLocality: "Caçapava",
-    addressRegion: "SP",
-    addressCountry: "BR",
-  },
-  areaServed: "Caçapava/SP",
-  knowsAbout: ["Direito de Família", "Direito das Sucessões"],
+  colorScheme: "light",
 };
 
 export default function RootLayout({ children }: { children: React.ReactNode }) {
@@ -61,10 +73,7 @@ export default function RootLayout({ children }: { children: React.ReactNode }) 
         <Footer />
         <WhatsAppFloat />
         <RevealObserver />
-        <script
-          type="application/ld+json"
-          dangerouslySetInnerHTML={{ __html: JSON.stringify(jsonLd) }}
-        />
+        <JsonLd data={siteGraph} />
       </body>
     </html>
   );

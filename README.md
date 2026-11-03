@@ -35,13 +35,27 @@ Nos títulos, o trecho entre `*asteriscos*` em `site.ts` aparece em Bodoni Moda 
 
 `/` (home 100vh + todas as seções) · `/areas-de-atuacao` · `/sobre-mim` · `/como-funciona` · `/duvidas-frequentes` · `/contato`
 
-Também: `sitemap.xml`, `robots.txt`, JSON-LD (Attorney e FAQPage) e botão flutuante de WhatsApp. Todos os links de WhatsApp abrem com a mensagem padrão da copy.
+Também: botão flutuante de WhatsApp. Todos os links de WhatsApp abrem com a mensagem padrão da copy.
 
 ### Animações de entrada
 
 Elementos com `data-reveal` aparecem ao entrar na tela (`src/components/RevealObserver.tsx` + bloco "animações de entrada" em `globals.css`). Imagens usam `data-reveal="image"` (cortina de baixo para cima). O atraso de cada item vem de `--d` (90 ms por passo). Quem ativa "reduzir movimento" no sistema vê tudo sem animação.
 
 Na seção "Como funciona", as etapas são uma timeline (`src/components/StepsTimeline.tsx`): a linha dourada se preenche com a rolagem (horizontal no desktop, vertical abaixo de 960 px) e cada etapa acende quando a linha chega ao seu marcador.
+
+## SEO
+
+| O quê | Onde |
+|---|---|
+| Títulos e descrições de cada página | `src/content/seo.ts` |
+| Imagem de compartilhamento (1200 × 630) | `public/og-image.jpg` (e `socialImage` em `seo.ts`) |
+| Dados estruturados (Attorney, Person, WebSite, FAQPage, breadcrumbs) | `src/content/schema.ts` |
+| Favicon e ícones | `src/app/favicon.ico`, `icon.png`, `apple-icon.png`, `public/icon-*.png` |
+| Sitemap, robots e manifest | `src/app/sitemap.ts`, `robots.ts`, `manifest.ts` |
+
+- Cada página tem title, description, canonical, Open Graph e Twitter Card próprios.
+- Deploys de preview da Vercel ficam fora do Google (`robots.txt` com `Disallow: /`); só produção é indexada.
+- Página 404 em português, com `noindex`.
 
 ## Deploy na Vercel
 
@@ -51,7 +65,8 @@ Variáveis de ambiente:
 
 | Variável | Para quê |
 |---|---|
-| `NEXT_PUBLIC_SITE_URL` | Domínio final (ex.: `https://www.dominio.com.br`) — usado em canonical, sitemap e Open Graph. Sem ela, usa o domínio de produção da Vercel. |
+| `NEXT_PUBLIC_SITE_URL` | **Obrigatória ao ter domínio próprio.** Domínio final (ex.: `https://www.dominio.com.br`) — usado em canonical, sitemap, Open Graph e dados estruturados. Sem ela, usa o domínio de produção da Vercel. |
+| `NEXT_PUBLIC_GOOGLE_SITE_VERIFICATION` | Código de verificação do Google Search Console (opcional, se verificar pela meta tag). |
 
 
 ## Pendências da copy (checklist do .md)

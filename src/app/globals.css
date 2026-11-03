@@ -717,7 +717,7 @@ textarea {
   margin-top: clamp(28px, 4.5vh, 44px);
 }
 
-/* Mobile/tablet (< 960 px): textos centralizados; link secundário e nota ficam só no desktop */
+/* Mobile/tablet (< 960 px): textos centralizados; texto de apoio, link secundário e nota ficam só no desktop */
 @media (max-width: 959px) {
   .hero__content {
     text-align: center;
@@ -733,9 +733,21 @@ textarea {
     justify-content: center;
   }
 
+  .hero__kicker,
   .hero__secondary,
   .hero__note {
     display: none;
+  }
+
+  /* Imagem de fundo do mobile: sem overlay e sempre em cover */
+  .hero__veil {
+    display: none;
+  }
+
+  .hero__media--mobile img {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
   }
 }
 
@@ -1762,4 +1774,12 @@ html.menu-open .wa-float {
     transition-duration: 0.01ms !important;
     transition-delay: 0s !important;
   }
+}
+
+/* ---------------------------------------------------------------- 404 */
+
+.not-found__actions {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 16px;
 }
