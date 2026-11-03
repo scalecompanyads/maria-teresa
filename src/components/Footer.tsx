@@ -39,6 +39,9 @@ export function Footer() {
 
       <div className="container site-footer__base">
         <p>{footer.disclaimer}</p>
+        <p className="site-footer__rights">
+          © {new Date().getFullYear()} {footer.name}. {footer.rights}
+        </p>
       </div>
     </footer>
   );

@@ -1571,6 +1571,11 @@ textarea {
   color: rgba(255, 255, 255, 0.58);
 }
 
+.site-footer__base .site-footer__rights {
+  margin-top: 12px;
+  color: rgba(255, 255, 255, 0.72);
+}
+
 /* ---------------------------------------------------------------- WhatsApp flutuante */
 
 .wa-float {

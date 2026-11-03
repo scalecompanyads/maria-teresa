@@ -218,4 +218,6 @@ export const footer = {
   privacy: "Política de Privacidade",
   disclaimer:
     "As informações deste site têm caráter informativo. A análise dos direitos, das medidas e dos procedimentos cabíveis depende das particularidades de cada caso.",
+  // "© {ano} {nome}. ..." — o ano é preenchido automaticamente no rodapé
+  rights: "Todos os Direitos Reservados. Toda Honra e Toda Glória a Jesus Cristo.",
 };
