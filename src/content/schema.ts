@@ -84,7 +84,7 @@ export const siteGraph = {
       jobTitle: "Advogada de Família e Sucessões",
       description: "Advogada inscrita na OAB/SP sob o nº 473.535, com atuação em Direito de Família e Sucessões em Caçapava/SP.",
       url: abs("/sobre-mim"),
-      image: abs("/images/maria-teresa-hero.png"),
+      image: abs("/images/hero-retrato.webp"),
       identifier: { "@type": "PropertyValue", propertyID: "OAB/SP", value: "473.535" },
       worksFor: { "@id": ids.attorney },
       knowsAbout: ["Direito de Família", "Direito das Sucessões"],

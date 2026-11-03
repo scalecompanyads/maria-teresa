@@ -13,7 +13,7 @@ export function Hero() {
     <section className="hero" aria-labelledby="hero-title">
       {/* Mobile/tablet: imagem de fundo */}
       <div className="hero__media hero__media--mobile">
-        <ImageSlot slot="heroMobile" priority tone="dark" sizes="(max-width: 959px) 100vw, 1px" />
+        <ImageSlot slot="heroMobile" priority tone="dark" sizes="(max-width: 959px) 100vw, 1vw" />
       </div>
       <div className="hero__veil" aria-hidden="true" />
 
@@ -23,10 +23,11 @@ export function Hero() {
           <Image
             src={portrait.src}
             alt={portrait.alt}
-            width={1218}
-            height={1786}
-            priority
-            sizes="(min-width: 960px) 42vw, 16px"
+            width={1170}
+            height={1716}
+            preload
+            fetchPriority="high"
+            sizes="(min-width: 960px) 42vw, 1vw"
             className="hero__portrait-img"
           />
         </div>

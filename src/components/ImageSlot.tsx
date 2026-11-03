@@ -1,5 +1,6 @@
 import Image from "next/image";
 import { images, type ImageKey, type ImageSlotConfig } from "@/content/images";
+import { blurPlaceholders } from "@/content/image-blur";
 
 type Props = {
   slot: ImageKey;
@@ -17,13 +18,17 @@ export function ImageSlot({ slot, sizes = "100vw", priority, tone = "light", cla
   const cfg: ImageSlotConfig = images[slot];
 
   if (cfg.src) {
+    const blur = blurPlaceholders[cfg.src];
     return (
       <Image
         src={cfg.src}
         alt={cfg.alt}
         fill
         sizes={sizes}
-        priority={priority}
+        preload={priority}
+        fetchPriority={priority ? "high" : undefined}
+        placeholder={blur ? "blur" : "empty"}
+        blurDataURL={blur}
         className={className}
         style={{ objectFit: "cover", objectPosition: cfg.position ?? "center" }}
       />

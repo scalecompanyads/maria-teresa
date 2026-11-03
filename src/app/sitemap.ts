@@ -10,7 +10,7 @@ export default function sitemap(): MetadataRoute.Sitemap {
     changeFrequency: "monthly",
     priority: key === "home" ? 1 : key === "areas" ? 0.9 : 0.7,
     ...(key === "home" || key === "about"
-      ? { images: [new URL("/images/maria-teresa-hero.png", siteUrl).toString()] }
+      ? { images: [new URL("/images/hero-retrato.webp", siteUrl).toString()] }
       : {}),
   }));
 }

@@ -780,7 +780,7 @@ textarea {
     right: var(--gutter);
     bottom: 0;
     width: min(42%, calc(88svh * 0.682));
-    aspect-ratio: 1218 / 1786;
+    aspect-ratio: 1170 / 1716;
   }
 
   /* Arco dourado atrás do retrato (mesmo motivo da foto em "Sobre mim") */

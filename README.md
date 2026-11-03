@@ -21,11 +21,13 @@ npm run build   # build de produção
 
 ### Trocar placeholders por fotos
 
+**Padrão das imagens:** WebP, nome em minúsculas-com-hífen, até ~1200 px de largura (faixa panorâmica até ~2000 px), qualidade ~80. Fotos com fundo transparente também em WebP (mantém a transparência). Os originais em alta ficam fora do repositório, em `maria-teresa/imagens-originais`.
+
 1. Coloque o arquivo em `public/images/` (ex.: `hero-desktop.jpg`).
-2. Em `src/content/images.ts`, preencha `src: "/images/hero-desktop.jpg"` e o `alt`.
+2. Em `src/content/images.ts`, preencha `src: "/images/nome-da-foto.webp"` e o `alt`.
 3. Use `position` para ajustar o ponto focal (ex.: `"60% 30%"`).
 
-Hero: no desktop (≥ 960 px) o fundo é vinho e o retrato recortado `public/images/maria-teresa-hero.png` (`heroPortrait`, PNG transparente) fica à direita, colado na base. Para trocar a foto, substitua o PNG mantendo a proporção ou ajuste `width`/`height` em `src/components/Hero.tsx`. Abaixo de 960 px o hero usa a imagem de fundo `heroMobile` (retrato).
+Hero: no desktop (≥ 960 px) o fundo é vinho e o retrato recortado `public/images/hero-retrato.webp` (`heroPortrait`, WebP transparente) fica à direita, colado na base. Para trocar a foto, substitua o arquivo mantendo a proporção ou ajuste `width`/`height` em `src/components/Hero.tsx`. Abaixo de 960 px o hero usa a imagem de fundo `heroMobile` (retrato).
 
 ### Destaques em serifa
 

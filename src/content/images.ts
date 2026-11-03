@@ -2,7 +2,9 @@
  * Imagens do site.
  *
  * Para trocar um placeholder por uma foto: coloque o arquivo em /public/images
- * e preencha o `src` correspondente (ex.: "/images/hero-desktop.jpg").
+ * e preencha o `src` correspondente (ex.: "/images/hero-desktop.webp").
+ * Padrão: WebP, nome em minúsculas-com-hífen, no máximo ~1200 px de largura
+ * (faixa panorâmica: ~2000 px).
  * Enquanto `src` for null, o site mostra um placeholder com o tamanho sugerido.
  */
 
@@ -16,21 +18,21 @@ export type ImageSlotConfig = {
 };
 
 export const images = {
-  // Hero desktop (≥ 960 px): retrato recortado (PNG transparente), à direita, colado embaixo.
+  // Hero desktop (≥ 960 px): retrato recortado (WebP transparente), à direita, colado embaixo.
   heroPortrait: {
-    src: "/images/maria-teresa-hero.png",
+    src: "/images/hero-retrato.webp",
     alt: "Maria Teresa Costa Veit",
-    hint: "Retrato recortado · PNG transparente · 1218 × 1786",
+    hint: "Retrato recortado · WebP transparente · 1170 × 1716",
   },
   // Hero mobile/tablet (< 960 px): imagem de fundo.
-  heroMobile: { src: "/images/dra-maria-3.png", alt: "", hint: "Hero mobile · 1080 × 1920 · retrato", position: "center" },
+  heroMobile: { src: "/images/hero-mobile.webp", alt: "", hint: "Hero mobile · 1080 × 1920 · retrato", position: "center" },
 
-  intro: { src: "/images/maria-3.png", alt: "", hint: "Retrato ou ambiente · 1200 × 1500" },
-  family: { src: "/images/direito-da-familia.jpg", alt: "", hint: "Direito de Família · 1400 × 1750" },
-  band: { src: "/images/19814.jpg", alt: "", hint: "Faixa panorâmica · 2400 × 1000" },
-  succession: { src: "/images/7919.jpg", alt: "", hint: "Direito das Sucessões · 1400 × 1750" },
-  about: { src: "/images/maria-4.png", alt: "Maria Teresa Costa Veit", hint: "Retrato da advogada · 1200 × 1600" },
-  contact: { src: "/images/contato.png", alt: "", hint: "Escritório ou detalhe · 1400 × 1750" },
+  intro: { src: "/images/introducao.webp", alt: "", hint: "Retrato ou ambiente · 1200 × 1500" },
+  family: { src: "/images/direito-de-familia.webp", alt: "", hint: "Direito de Família · 1400 × 1750" },
+  band: { src: "/images/faixa.webp", alt: "", hint: "Faixa panorâmica · 2400 × 1000" },
+  succession: { src: "/images/direito-das-sucessoes.webp", alt: "", hint: "Direito das Sucessões · 1400 × 1750" },
+  about: { src: "/images/sobre-mim.webp", alt: "Maria Teresa Costa Veit", hint: "Retrato da advogada · 1200 × 1600" },
+  contact: { src: "/images/contato.webp", alt: "", hint: "Escritório ou detalhe · 1400 × 1750" },
 } satisfies Record<string, ImageSlotConfig>;
 
 export type ImageKey = keyof typeof images;
