@@ -49,7 +49,7 @@ export const nav = [
 ] as const;
 
 export const hero = {
-  kicker: "ADVOCACIA EM DIREITO DE FAMÍLIA E SUCESSÕES | CAÇAPAVA/SP",
+  kicker: "ADVOCACIA EM DIREITO DE FAMÍLIA E SUCESSÕES | ATENDIMENTO EM CAÇAPAVA E TODO ESTADO DE SP",
   title: "Orientação jurídica para decisões importantes *sobre sua família e seus direitos.*",
   text: "Sou Maria Teresa Costa Veit, advogada de Família e Sucessões em Caçapava/SP. Ofereço orientação jurídica com atenção à sua história, clareza sobre as possibilidades legais e respeito às particularidades de cada situação.",
   primaryCta: "Falar comigo pelo WhatsApp",
