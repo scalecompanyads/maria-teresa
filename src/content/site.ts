@@ -14,7 +14,8 @@ export const contact = {
     "Olá, Dra. Maria Teresa. Acessei seu site e gostaria de obter informações sobre o agendamento de uma consulta.",
   whatsappAriaLabel: "Entrar em contato com Maria Teresa Costa Veit pelo WhatsApp",
   email: "advogada.mariateresacosta@gmail.com",
-  address: "Avenida Coronel Alcântara, 32, Centro, Caçapava/SP",
+  address: "Rua Capitão João Ramos, 35, Centro - Caçapava/SP",
+  serviceArea: "Atendimento em todo o estado de São Paulo.",
   instagram: { label: "@adv.mariateresacosta", url: "https://www.instagram.com/adv.mariateresacosta" },
   // [CONFIRMAR] URL da página do Facebook. Enquanto vazio, o nome aparece sem link.
   facebook: { label: "Advogada Maria Teresa Costa Veit", url: "" },

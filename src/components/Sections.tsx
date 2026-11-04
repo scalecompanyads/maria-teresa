@@ -267,7 +267,11 @@ export function ContactSection({ showHeader = true }: SectionProps) {
           </div>
           <div className="channel" {...reveal(2)}>
             <dt>{labels.address}</dt>
-            <dd>{contact.address}</dd>
+            <dd>
+              {contact.address}
+              <br />
+              {contact.serviceArea}
+            </dd>
           </div>
           <div className="channel" {...reveal(3)}>
             <dt>{labels.instagram}</dt>

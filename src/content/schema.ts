@@ -51,12 +51,12 @@ export const siteGraph = {
       email: contact.email,
       address: {
         "@type": "PostalAddress",
-        streetAddress: "Avenida Coronel Alcântara, 32 - Centro",
+        streetAddress: "Rua Capitão João Ramos, 35 - Centro",
         addressLocality: "Caçapava",
         addressRegion: "SP",
         addressCountry: "BR",
       },
-      areaServed: { "@type": "City", name: "Caçapava", containedInPlace: { "@type": "State", name: "São Paulo" } },
+      areaServed: { "@type": "State", name: "São Paulo" },
       contactPoint: {
         "@type": "ContactPoint",
         telephone: "+55-12-99769-2224",
