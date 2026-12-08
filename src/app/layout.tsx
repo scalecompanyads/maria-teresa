@@ -1,4 +1,5 @@
 import type { Metadata, Viewport } from "next";
+import Script from "next/script";
 import "./globals.css";
 import { bodoni, manrope } from "./fonts";
 import { siteUrl } from "./site-url";
@@ -60,6 +61,20 @@ export const viewport: Viewport = {
 export default function RootLayout({ children }: { children: React.ReactNode }) {
   return (
     <html lang="pt-BR" className={`${manrope.variable} ${bodoni.variable}`}>
+      <head>
+        {/* Google Tag Manager */}
+        <Script
+          id="gtm-loader"
+          src="https://www.googletagmanager.com/gtm.js?id=GTM-MFQNL4PB"
+          strategy="afterInteractive"
+          async
+        />
+        <Script id="gtm-init" strategy="afterInteractive">
+          {`window.dataLayer = window.dataLayer || [];
+function gtag(){dataLayer.push(arguments);}
+gtag('js', new Date());`}
+        </Script>
+      </head>
       <body>
         {/* Sem JavaScript, nada fica escondido à espera da animação */}
         <noscript>
